@@ -1,0 +1,28 @@
+name: Build Godot Android APK
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Godot
+        uses: godotengine/godot-action@v2
+        with:
+          godot-version: 4.3
+          godot-platform: android
+
+      - name: Export APK
+        run: |
+          godot --headless --export-release "Android" build.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NinjaStormMobile‑APK
+          path: build.apk
