@@ -18,9 +18,8 @@ jobs:
           include-templates: true
           use-dotnet: false
 
-      - name: Pre‑heat Godot
-        run: |
-          godot --headless --editor --quit || true
+      - name: Import assets
+        run: godot --headless --import
 
       - name: Export APK
         run: |
