@@ -12,17 +12,22 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Godot
-        uses: godotengine/godot-action@v2
+        uses: chickensoft-games/setup-godot@v3
         with:
-          godot-version: 4.3
-          godot-platform: android
+          version: 4.3.0
+          export-templates: true
+
+      - name: Pre‑heat Godot
+        run: |
+          godot --headless --editor --quit || true
 
       - name: Export APK
         run: |
-          godot --headless --export-release "Android" build.apk
+          mkdir -p build
+          godot --headless --verbose --export-release "Android" build/ninja.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: NinjaStormMobile‑APK
-          path: build.apk
+          path: build/ninja.apk
