@@ -12,10 +12,11 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Godot
-        uses: chickensoft-games/setup-godot@v3
+        uses: chickensoft-games/setup-godot@v2
         with:
           version: 4.3.0
-          export-templates: true
+          include-templates: true
+          use-dotnet: false
 
       - name: Pre‑heat Godot
         run: |
