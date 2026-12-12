@@ -17,7 +17,8 @@ jobs:
           version: 4.3.0
           include-templates: true
           use-dotnet: false
-
+      - name: Install Android build template
+        run: godot --headless --install-android-build-template
       - name: Import assets
         run: godot --headless --import
 
@@ -31,3 +32,4 @@ jobs:
         with:
           name: NinjaStormMobile‑APK
           path: build/ninja.apk
+      
